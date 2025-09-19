@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mycon - Simulação de Consórcio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <button class="config-button" id="configButton" title="Configurações">
+            <i class="fas fa-cog"></i>
+        </button>
+        
+        <div class="header">
+            <h1><i class="fas fa-hand-holding-usd"></i> <span id="storeName">Mycon Consórcios</span></h1>
+            <p>Conquiste seu sonho sem juros, sem entrada e com total transparência</p>
+        </div>
+        
+        <div class="top-buttons">
+            <button class="top-button" id="creditCardButton">
+                <i class="fas fa-credit-card"></i> Carta de Crédito
+            </button>
+            <button class="top-button" id="aboutUsButton">
+                <i class="fas fa-users"></i> Quem Somos
+            </button>
+            <button class="top-button" id="socialMediaButton">
+                <i class="fas fa-share-alt"></i> Redes Sociais
+            </button>
+        </div>
+        
+        <div class="chat-container">
+            <div id="chat-log">
+                <!-- Mensagens serão adicionadas aqui -->
+            </div>
+            
+            <div id="input-area">
+                <!-- Botões principais serão inseridos aqui -->
+            </div>
+            
+            <div class="input-container">
+                <div class="input-wrapper">
+                    <textarea id="user-input" placeholder="Digite sua mensagem aqui..."></textarea>
+                    <div class="input-buttons">
+                        <button class="mic-button" id="micButton" title="Falar">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        <button class="send-button" id="sendButton" title="Enviar" disabled>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de senha para acessar configurações -->
+    <div class="password-modal" id="passwordModal">
+        <div class="password-content">
+            <h2><i class="fas fa-lock"></i> Acesso Administrativo</h2>
+            <div class="input-group">
+                <label for="adminPassword">Senha de Administração</label>
+                <input type="password" id="adminPassword" placeholder="Digite a senha">
+            </div>
+            <button id="submitPassword" class="submit-button">Acessar Configurações</button>
+            <div class="password-error" id="passwordError">Senha incorreta. Tente novamente.</div>
+        </div>
+    </div>
+
+    <div class="config-modal" id="configModal">
+        <div class="config-content">
+            <div class="config-header">
+                <h2>Configurações</h2>
+                <button class="close-config" id="closeConfig">&times;</button>
+            </div>
+            <div class="config-form">
+                <div class="input-group">
+                    <label for="configStoreName">Nome da Loja</label>
+                    <input type="text" id="configStoreName" placeholder="Nome da sua empresa">
+                </div>
+                
+                <div class="input-group">
+                    <label for="configWhatsApp">WhatsApp da Loja (apenas números)</label>
+                    <input type="text" id="configWhatsApp" placeholder="5511999999999">
+                </div>
+                
+                <div class="input-group">
+                    <label for="configAvatar">Avatar do Chat (upload de imagem)</label>
+                    <div class="file-input-container">
+                        <div class="file-input-button" id="avatarUploadButton">
+                            <i class="fas fa-upload"></i> Selecionar Imagem
+                        </div>
+                        <input type="file" id="configAvatarUpload" accept="image/*" style="display: none;">
+                    </div>
+                    <div class="avatar-preview">
+                        <img id="avatarPreview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23e9ecef'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='14' fill='%236c757d'%3EPré-visualização%3C/text%3E%3C/svg%3E" alt="Avatar Preview">
+                    </div>
+                </div>
+                
+                <!-- Nova seção para informações da empresa -->
+                <div class="input-group">
+                    <label>Informações da Empresa</label>
+                    <div class="input-group">
+                        <label for="configCompanyContact">Contato</label>
+                        <input type="text" id="configCompanyContact" placeholder="Telefone para contato">
+                    </div>
+                    <div class="input-group">
+                        <label for="configCompanyCNPJ">CNPJ</label>
+                        <input type="text" id="configCompanyCNPJ" placeholder="CNPJ da empresa">
+                    </div>
+                    <div class="input-group">
+                        <label for="configCompanyEmail">E-mail</label>
+                        <input type="email" id="configCompanyEmail" placeholder="E-mail da empresa">
+                    </div>
+                    <div class="input-group">
+                        <label for="configCompanyAddress">Endereço</label>
+                        <input type="text" id="configCompanyAddress" placeholder="Endereço completo">
+                    </div>
+                </div>
+                
+                <!-- Seção para redes sociais -->
+                <div class="input-group">
+                    <label>Redes Sociais</label>
+                    <div id="socialMediaContainer">
+                        <!-- Redes sociais serão adicionadas aqui dinamicamente -->
+                    </div>
+                    <button type="button" class="add-social-btn" id="addSocialBtn">
+                        <i class="fas fa-plus"></i> Adicionar Rede Social
+                    </button>
+                </div>
+                
+                <div class="input-group">
+                    <label>Personalização de Cores</label>
+                    <div class="color-picker-container">
+                        <div class="color-picker">
+                            <label for="configPrimaryColor">Cor Primária:</label>
+                            <input type="color" id="configPrimaryColor" value="#1a4f8b">
+                        </div>
+                        <div class="color-picker">
+                            <label for="configPrimaryDark">Cor Primária Escura:</label>
+                            <input type="color" id="configPrimaryDark" value="#0d3c6a">
+                        </div>
+                        <div class="color-picker">
+                            <label for="configSecondaryColor">Cor Secundária:</label>
+                            <input type="color" id="configSecondaryColor" value="#ff6b00">
+                        </div>
+                        <div class="color-picker">
+                            <label for="configSecondaryDark">Cor Secundária Escura:</label>
+                            <input type="color" id="configSecondaryDark" value="#e05a00">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="configPassword">Senha de Administração</label>
+                    <input type="password" id="configPassword" placeholder="Senha para acessar configurações">
+                </div>
+                
+                <button id="saveConfig" class="save-config">Salvar Configurações</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
+
